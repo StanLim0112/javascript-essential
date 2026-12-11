@@ -4,7 +4,7 @@ function sumArray(numbers) {
 
   for (let i = 0; i < numbers.length; i++) {
     if (typeof numbers[i] === "number") {
-    sum += numbers[i];
+      sum += numbers[i];
     }
   }
 
@@ -16,8 +16,10 @@ function sumEvenNumbers(numbers) {
   let sum = 0;
 
   for (let i = 0; i < numbers.length; i++) {
-    if (numbers[i] % 2 === 0) {
-      sum += numbers[i];
+    if (typeof numbers[i] === "number") {
+      if (numbers[i] % 2 === 0) {
+        sum += numbers[i];
+      }
     }
   }
 
@@ -29,7 +31,12 @@ function concatenateStrings(strings) {
   let concat = "";
 
   for (let i = 0; i < strings.length; i++) {
-    concat += strings[i];
+    if (typeof strings[i] === "string") {
+      if (concat !== "") {
+        concat += " ";
+      }
+      concat += strings[i];
+    }
   }
 
   return concat;
@@ -37,6 +44,10 @@ function concatenateStrings(strings) {
 
 function countSpecificLetterFrequency(letters, specificLetter) {
   // Return the number of exact matches.
+  if (typeof specificLetter !== "string") {
+    return null;
+  }
+  
   let count = 0;
 
   for (let i = 0; i < letters.length; i++) {
@@ -48,17 +59,18 @@ function countSpecificLetterFrequency(letters, specificLetter) {
   return count;
 }
 
-// console.log(sumArray([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 55
-// console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
-// console.log(concatenateStrings(["Hello", "World", "in", "JavaScript"])); // HelloWorldinJavaScript
-// console.log(
-//   countSpecificLetterFrequency(["a", "b", "a", "c", "b", "a", "d"], "a"),
-// ); // 3
 
-// console.log(sumArray([]));
-// console.log(sumEvenNumbers([1, 3, 5]));
-// console.log(concatenateStrings([]));
-// console.log(countSpecificLetterFrequency(["b", "c"], "a"));
+console.log(sumArray([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 55
+console.log(sumEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])); // 30
+console.log(concatenateStrings(["Hello", "World", "in", "JavaScript"])); // HelloWorldinJavaScript
+console.log(
+  countSpecificLetterFrequency(["a", "b", "a", "c", "b", "a", "d"], "a"),
+); // 3
+
+console.log(sumArray([]));
+console.log(sumEvenNumbers([1, 3, 5]));
+console.log(concatenateStrings([]));
+console.log(countSpecificLetterFrequency(["b", "c"], "a"));
 
 console.log(sumArray([1, "2", 3]));
 console.log(sumArray(["a", "b"]));
